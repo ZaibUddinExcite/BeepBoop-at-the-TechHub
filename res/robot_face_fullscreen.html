@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot Face (Final Version)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #e3f2fd; /* Defaulting to 'thinking' state background */
+            transition: background 0.3s ease;
+            cursor: pointer;
+        }
+
+        #face-wrapper {
+            width: 140vmin;
+            height: 100vmin;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            will-change: transform;
+        }
+
+        .eye {
+            width: 25%;
+            height: 30%;
+            background: #2c3e50;
+            border-radius: 40px;
+            position: absolute;
+            top: 22%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            will-change: transform, width, height;
+        }
+        
+        .eye-left { left: 12%; }
+        .eye-right { right: 12%; }
+        
+        .eye-highlight {
+            width: 30%; height: 30%; background: white; border-radius: 50%;
+            position: absolute; top: 20%; right: 20%; transition: all 0.3s ease;
+        }
+        
+        .eyebrow {
+            width: 30%;
+            height: 7%;
+            background: #2c3e50;
+            border-radius: 8px;
+            position: absolute;
+            top: 12%;
+            transition: all 0.3s ease;
+            will-change: transform, top;
+        }
+        
+        .eyebrow-left { left: 11%; }
+        .eyebrow-right { right: 11%; }
+        
+        .mouth {
+            width: 44%;
+            height: 25%;
+            border: 1.6vmin solid #2c3e50;
+            border-top: none;
+            border-radius: 0 0 120px 120px;
+            position: absolute;
+            bottom: 18%;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: all 0.3s ease;
+            will-change: transform, width, height, border-radius, border-top, border-bottom;
+        }
+        
+        .blush {
+            width: 18%;
+            height: 22%;
+            background: #ffb6c1;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            opacity: 0.6;
+            transition: all 0.3s ease;
+        }
+        
+        .blush-left { left: 1%; }
+        .blush-right { right: 1%; }
+        
+        .tears {
+            width: 6%; height: 14%; background: #64b5f6; border-radius: 50%;
+            position: absolute; top: 44%; opacity: 0; transition: all 0.3s ease;
+        }
+        .tear-left { left: 18%; } .tear-right { right: 18%; }
+        
+        .sparkle { width: 10%; height: 12%; position: absolute; opacity: 0; transition: all 0.3s ease; }
+        .sparkle::before, .sparkle::after { content: ''; position: absolute; background: #ffd700; }
+        .sparkle::before { width: 83.3%; height: 16.6%; top: 40%; left: 6.6%; border-radius: 3px; }
+        .sparkle::after { width: 16.6%; height: 83.3%; top: 6.6%; left: 40%; border-radius: 3px; }
+        .sparkle-left { top: 12%; left: 8%; } .sparkle-right { top: 12%; right: 8%; }
+        
+        .sleep-z {
+            position: absolute; font-family: 'Comic Sans MS', sans-serif; font-weight: bold;
+            color: #4a6480; opacity: 0; font-size: 0; transition: opacity 0.3s ease; will-change: transform, opacity;
+        }
+        .sleep-z:nth-child(1) { left: 70%; top: 20%; } .sleep-z:nth-child(2) { left: 75%; top: 30%; } .sleep-z:nth-child(3) { left: 80%; top: 40%; }
+
+        
+        /* === STATE-SPECIFIC STYLES === */
+        
+        body.state-sleep { background: #d7d9f0; }
+        .state-sleep .eye { width: 28%; height: 4%; border-radius: 6px; top: 28%; }
+        .state-sleep .eye-highlight { opacity: 0; }
+        .state-sleep .eyebrow { top: 20%; }
+        .state-sleep .mouth { width: 28%; height: 15%; bottom: 20%; border-top: none; border-bottom-width: 1.6vmin; border-radius: 0 0 70px 70px;}
+        
+        body.state-idle { background: #fff9e6; }
+        .state-idle .eye { animation: idle-blink 4s infinite; }
+        @keyframes idle-blink {
+            0%, 90%, 100% { height: 30%; border-radius: 40px; }
+            93%, 97% { height: 4%; border-radius: 6px; }
+        }
+        
+        body.state-listening { background: #e8f5e9; }
+        .state-listening .eye { width: 28%; height: 33%; animation: listening-pulse 1.5s ease-in-out infinite; }
+        @keyframes listening-pulse { 50% { transform: scale(1.08); } }
+        .state-listening .eyebrow { top: 8%; }
+        .state-listening .sparkle { opacity: 1; animation: sparkle-twinkle 1s ease-in-out infinite; }
+        @keyframes sparkle-twinkle { 50% { opacity: 0.5; transform: rotate(180deg) scale(0.8); } }
+
+        body.state-thinking { background: #e3f2fd; }
+        .state-thinking #face-wrapper { animation: thinking-gentle-tilt 3.5s ease-in-out infinite; }
+        @keyframes thinking-gentle-tilt { 50% { transform: rotate(-2deg); } }
+        .state-thinking .eye { width: 24%; height: 28%; animation: thinking-look 4s ease-in-out infinite; }
+        @keyframes thinking-look { 25% { transform: translateX(-5%); } 75% { transform: translateX(5%); } }
+        .state-thinking .eyebrow { top: 10%; }
+        
+        /* --- MODIFICATION: Corrected mouth to be a perfect circle --- */
+        .state-thinking .mouth {
+            width: 10%; /* 10% of 140vmin width = 14vmin */
+            height: 14%; /* 14% of 100vmin height = 14vmin */
+            border-radius: 50%; /* Creates a perfect circle from the resulting square */
+            border: 1.6vmin solid #2c3e50; /* Overrides base class to draw a full border */
+            bottom: 20%;
+        }
+        
+        body.state-talking { background: #ffe0e0; }
+        .state-talking .eye { width: 26%; height: 28%; }
+        .state-talking .mouth { animation: speaking-mouth 0.4s ease-in-out infinite; }
+        @keyframes speaking-mouth {
+            0%, 100% { width: 42%; height: 25%; bottom: 18%; }
+            50% { width: 34%; height: 30%; bottom: 16%; }
+        }
+        
+        body.state-error { background: #ffebee; }
+        .state-error #face-wrapper { animation: error-shake 0.5s ease-in-out infinite; }
+        @keyframes error-shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+        .state-error .eye { width: 22%; height: 34%; }
+        .state-error .eye-left { transform: rotate(-15deg); } .state-error .eye-right { transform: rotate(15deg); }
+        .state-error .eyebrow { top: 8%; }
+        .state-error .eyebrow-left { transform: rotate(-35deg); } .state-error .eyebrow-right { transform: rotate(35deg); }
+        .state-error .mouth { width: 32%; height: 28%; border-radius: 80px 80px 0 0; border: 1.6vmin solid #2c3e50; border-bottom: none; bottom: 18%; animation: error-wobble 0.5s ease-in-out infinite; }
+        @keyframes error-wobble { 50% { transform: translateX(-50%) rotate(5deg); } }
+        .state-error .tears { opacity: 1; animation: tears-fall 1s ease-in infinite; }
+        @keyframes tears-fall { 100% { transform: translateY(10%); opacity: 0; } }
+
+        body.state-recover #face-wrapper { animation: recover-breathe 1.5s ease-in-out; }
+        @keyframes recover-breathe { 50% { transform: scale(1.05); } }
+        .state-recover .eye { animation: recover-relax 1.5s ease-out forwards; }
+        @keyframes recover-relax { from { transform: rotate(-15deg); } to { transform: rotate(0deg); } }
+        .state-sleep .sleep-z { animation: float-z 2.5s ease-in-out infinite; }
+        @keyframes float-z { 100% { transform: translateY(-15vmin) scale(1.3); opacity: 0; } }
+        .state-sleep .sleep-z:nth-child(1) { font-size: 4vmin; }
+        .state-sleep .sleep-z:nth-child(2) { font-size: 5vmin; animation-delay: 0.5s; }
+        .state-sleep .sleep-z:nth-child(3) { font-size: 6vmin; animation-delay: 1.0s; }
+        .state-talking .blush { animation: blush-pulse 0.5s ease-in-out infinite; }
+        @keyframes blush-pulse { 50% { transform: scale(1.1); } }
+
+    </style>
+</head>
+<body class="state-thinking"> <!-- Defaulting to the 'thinking' state for easy review -->
+    <div id="face-wrapper">
+        <div class="eyebrow eyebrow-left"></div>
+        <div class="eyebrow eyebrow-right"></div>
+        <div class="eye eye-left"><div class="eye-highlight"></div></div>
+        <div class="eye eye-right"><div class="eye-highlight"></div></div>
+        <div class="mouth"></div>
+        <div class="blush blush-left"></div>
+        <div class="blush blush-right"></div>
+        <div class="tears tear-left"></div>
+        <div class="tears tear-right"></div>
+        <div class="sparkle sparkle-left"></div>
+        <div class="sparkle sparkle-right"></div>
+        <div class="sleep-z">Z</div><div class="sleep-z">Z</div><div class="sleep-z">Z</div>
+    </div>
+    
+    <script>
+        function setRobotState(state) {
+            document.body.className = `state-${state.toLowerCase()}`;
+        }
+        const states = ['SLEEP', 'IDLE', 'LISTENING', 'THINKING', 'TALKING', 'ERROR', 'RECOVER'];
+        // Start index at 'THINKING' to show the fix immediately on load
+        let currentIndex = states.indexOf('THINKING'); 
+        //window.addEventListener('click', () => {
+        //    currentIndex = (currentIndex + 1) % states.length;
+        //    setRobotState(states[currentIndex]);
+        //});
+    </script>
+</body>
+</html>

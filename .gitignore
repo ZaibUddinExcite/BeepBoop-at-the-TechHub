@@ -1,0 +1,31 @@
+# Ignore virtual environments
+.venv/
+venv/
+
+# Ignore IDE & system files
+.idea/
+*__pycache__/
+
+# Ignore environment variables
+.env
+
+# Byte-compiled / cache files
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore all temp resources
+temp/
+
+# Ignore evaluations and tests 
+evaluation/
+tests/
+
+# Ignore temporary outputs
+output.mp3
+logs/
+
+gen-lang-client
+
+# Ignore the database (derick)
+#res/chroma_beepboop_db/
