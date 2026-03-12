@@ -1,0 +1,26 @@
+[project]
+name = "BeepBoop"
+version = "0.1.0"
+description = "An LLM-based Support Chatbot for iSolutions."
+readme = "README.md"
+dynamic = ["dependencies"]
+
+[build-system]
+requires = ["hatchling >= 1.26", "hatch-requirements-txt"]
+build-backend = "hatchling.build"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app"]
+
+[tool.hatch.envs.default]
+installer = "uv"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.metadata.hooks.requirements_txt]
+files = ["requirements.txt"]
