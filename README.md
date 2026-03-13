@@ -1,8 +1,7 @@
 <div align="center">
 
-# BeepBoop at the TechHub: A Case Study of a  
-## Low-Cost LLM-Driven Social Robot for  
-## University Helpdesk Support
+# BeepBoop at the TechHub: A Case Study of a Low-Cost LLM-Driven Social Robot for University Helpdesk Support
+
 
 ### Louis Tang
 
