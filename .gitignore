@@ -20,6 +20,7 @@ temp/
 # Ignore evaluations and tests 
 evaluation/
 tests/
+experimental_results/
 
 # Ignore temporary outputs
 output.mp3
