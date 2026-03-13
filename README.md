@@ -16,7 +16,7 @@
 <a href="#" style="text-decoration:none;">
   <img alt="dataset" src="https://img.shields.io/badge/🗂️%20Dataset-Coming%20Soon-2f2f2f?style=for-the-badge&logoColor=white" />
 </a>
-<a href="#demo-video-section" style="text-decoration:none;">
+<a href="#demo-video" style="text-decoration:none;">
   <img alt="demo" src="https://img.shields.io/badge/🎥%20Demo-View%20Video-2f2f2f?style=for-the-badge&logoColor=white" />
 </a>
 </div>
@@ -189,7 +189,6 @@ Planned contents include:
 
 ---
 
-<a id="demo-video-section"></a>
 
 ## Demo Video
 
