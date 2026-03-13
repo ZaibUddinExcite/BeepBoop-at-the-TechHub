@@ -11,7 +11,7 @@
   <img alt="paper" src="https://img.shields.io/badge/📄%20Paper-Coming%20Soon-2f2f2f?style=for-the-badge&logoColor=white" />
 </a>
 <a href="#" style="text-decoration:none;">
-  <img alt="code" src="https://img.shields.io/badge/GitHub-Coming%20Soon-2f2f2f?style=for-the-badge&logo=github&logoColor=white" />
+  <img alt="code" src="https://img.shields.io/badge/Code-Coming%20Soon-2f2f2f?style=for-the-badge&logo=github&logoColor=white" />
 </a>
 <a href="#" style="text-decoration:none;">
   <img alt="dataset" src="https://img.shields.io/badge/🗂️%20Dataset-Coming%20Soon-2f2f2f?style=for-the-badge&logoColor=white" />
