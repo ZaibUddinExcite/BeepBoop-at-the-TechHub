@@ -1,7 +1,4 @@
-"""
-rag.py — Retrieval-Augmented Generation (RAG) pipeline skeleton
-This module will manage document loading, embedding, and retrieval.
-"""
+"""Retrieval-augmented language model pipeline for BeepBoop."""
 from typing import TypedDict
 
 from langchain.chat_models import init_chat_model

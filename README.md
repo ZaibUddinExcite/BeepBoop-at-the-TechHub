@@ -5,14 +5,11 @@
 
 <br>
 
-<a href="#" style="text-decoration:none;">
-  <img alt="paper" src="https://img.shields.io/badge/📄%20Paper-Coming%20Soon-2f2f2f?style=for-the-badge&logoColor=white" />
+<a href="docs/ICSR2026_BeepBoop.pdf" style="text-decoration:none;">
+  <img alt="paper" src="https://img.shields.io/badge/📄%20Paper-Read%20the%20Paper-2f2f2f?style=for-the-badge&logoColor=white" />
 </a>
-<a href="#" style="text-decoration:none;">
-  <img alt="code" src="https://img.shields.io/badge/Code-Coming%20Soon-2f2f2f?style=for-the-badge&logo=github&logoColor=white" />
-</a>
-<a href="#" style="text-decoration:none;">
-  <img alt="dataset" src="https://img.shields.io/badge/🗂️%20Dataset-Coming%20Soon-2f2f2f?style=for-the-badge&logoColor=white" />
+<a href="app/" style="text-decoration:none;">
+  <img alt="code" src="https://img.shields.io/badge/Code-Available-2f2f2f?style=for-the-badge&logo=github&logoColor=white" />
 </a>
 <a href="#demo-video" style="text-decoration:none;">
   <img alt="demo" src="https://img.shields.io/badge/🎥%20Demo-View%20Video-2f2f2f?style=for-the-badge&logoColor=white" />
@@ -34,9 +31,9 @@ The system was deployed as a social robot in the **iSolutions Tech Hub at the Un
 
 University helpdesks regularly handle a large number of repetitive first-line enquiries, especially during peak periods such as the beginning of term and assessment seasons. While modern LLM-based assistants can improve access to institutional information, many remain screen-based and reactive, offering limited social engagement compared to face-to-face support.
 
-BeepBoop was developed as a **low-cost, scalable, LLM-driven social robot** for university helpdesk environments. Rather than acting only as a chatbot in a kiosk or browser window, it combines **speech, on-screen feedback, gestures, and visual state signalling** to create a more approachable and legible support experience.
+BeepBoop was developed as a **low-cost, LLM-driven social robot** for university helpdesk environments. Rather than acting only as a chatbot in a kiosk or browser window, it combines **speech, on-screen feedback, gestures, and visual state signalling** to create a more approachable and legible support experience.
 
-This repository accompanies the BeepBoop report and project materials.
+This repository accompanies the BeepBoop paper and project materials.
 
 ---
 
@@ -57,7 +54,7 @@ BeepBoop combines embodied interaction design with a retrieval-grounded conversa
 ### 1. Robot Design
 The robot was designed to be:
 - **Approachable**, with a compact and stylised appearance
-- **Safe and robust**, suitable for public-facing university environments
+- **Designed for public-facing use**, with a compact chassis and replaceable components
 - **Affordable and manufacturable**, using a modular 3D-printed chassis
 - **Maintainable**, allowing easier repair and replacement of components
 - **Interactive**, through facial display states, gestures, speaker tracking, and multimodal communication
@@ -174,16 +171,36 @@ The study highlights that **transparent robot back-channelling behaviours** help
 
 ---
 
-## Repository Status
+## Repository Contents
 
-This repository is currently under preparation.
+- [ICSR 2026 paper](docs/ICSR2026_BeepBoop.pdf)
+- Source code for the robot and conversational system
+- System architecture documentation
+- Hardware and software implementation assets
+- Evaluation plots, images, and demo resources
 
-Planned contents include:
-- Paper and supplementary materials
-- Source code
-- System architecture assets
-- Hardware and software implementation details
-- Evaluation plots and demo resources
+---
+
+## Setup
+
+The application requires Python and a Google AI API key. Copy `.env.example` to `.env` and add your key as `GOOGLE_API_KEY`.
+
+Create an environment, install the project dependencies, and start the application:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+python -m app.main
+```
+
+On Windows, activate the environment with `.venv\Scripts\Activate.ps1` instead of the `source` command.
+
+Set `HOME_TESTING=True` in `.env` to run without the robot's motor, camera, and sensor hardware. Hardware mode requires a compatible Raspberry Pi setup with Picamera2/libcamera, MediaPipe, and the robot peripherals configured. Those platform-specific dependencies are not installed by the Python command above.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
 
 ---
 

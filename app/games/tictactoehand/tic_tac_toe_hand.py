@@ -20,7 +20,7 @@ try:
     import mediapipe as mp
 except Exception:
     USE_MEDIAPIPE = False
-# NEW: optional pygame for BGM
+# optional pygame for BGM
 try:
     import pygame
     HAS_PYGAME = True
@@ -181,7 +181,7 @@ class TicTacToeHandGame(QThread):
         super().__init__(parent)
         self._is_running = True
         self.resources_loaded = False
-        # NEW: BGM
+        # BGM
         self._bgm_started = False
 
 
@@ -487,7 +487,7 @@ class TicTacToeHandGame(QThread):
         if not self._load_resources():
             self.gameFinished.emit()
             return
-        # NEW: start BGM
+        # start BGM
         self._init_bgm()
         while self._is_running:
             try:
@@ -584,7 +584,7 @@ class TicTacToeHandGame(QThread):
         except Exception:
             pass
 
-        # NEW: stop BGM
+        # stop BGM
         self._stop_bgm()
         self.gameFinished.emit()
 

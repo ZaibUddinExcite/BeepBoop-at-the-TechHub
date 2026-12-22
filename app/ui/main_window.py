@@ -32,6 +32,7 @@ if not HOME_TESTING:
 
 
 class MainWindow(QtWidgets.QMainWindow):
+    closing = QtCore.pyqtSignal()
 
     def __init__(self):
         super().__init__()
@@ -270,7 +271,6 @@ class MainWindow(QtWidgets.QMainWindow):
         self.game_close_button.setFixedSize(72, 72)
         self.game_close_button.setCursor(QtGui.QCursor(QtCore.Qt.CursorShape.PointingHandCursor))
         self.game_close_button.hide()
-        # NEW: clicking X exits the game
         self.game_close_button.clicked.connect(self.stop_application_UI)
         # --- END GAME CLOSE BUTTON ---
 
@@ -536,7 +536,7 @@ class MainWindow(QtWidgets.QMainWindow):
         self.sidebar.restartApplication.connect(self.restart_application)
         self.sidebar.toggleImmersiveMode.connect(self.toggle_immersive_mode)
         self.sidebar.toggleFullScreen.connect(self.toggle_fullscreen_via_button)
-        # NEW: System window from sidebar
+        # System window from sidebar
         self.sidebar.openSystemRequested.connect(self.show_system_window)
 
 
@@ -657,7 +657,7 @@ class MainWindow(QtWidgets.QMainWindow):
                 self.immersive_sidebar_button.show()
                 self._position_immersive_sidebar_button()
 
-            # NEW: in User mode, show either wake button or input bar
+            # in User mode, show either wake button or input bar
             if self._is_sleeping:
                 self.user_input_container.hide()
                 self.user_wake_button.show()
@@ -665,7 +665,7 @@ class MainWindow(QtWidgets.QMainWindow):
                 self.user_wake_button.hide()
                 self.user_input_container.show()
 
-            # NEW: Sing button is visible in User mode
+            # Sing button is visible in User mode
             self.immersive_sing_button.show()
 
         else:
@@ -682,7 +682,7 @@ class MainWindow(QtWidgets.QMainWindow):
             self.user_input_container.hide()
             self.user_wake_button.hide()
 
-            # NEW: hide Sing button when returning to Developer mode
+            # hide Sing button when returning to Developer mode
             self.immersive_sing_button.hide()
 
 
@@ -691,9 +691,7 @@ class MainWindow(QtWidgets.QMainWindow):
         QtCore.QTimer.singleShot(0, self._layout_overlays)
     
     def _reset_immersive_mode_ui(self):
-        """
-        TODO: Give this a good descriptor
-        """
+        """Restore the immersive microphone controls after voice input ends."""
         self.logger.debug("_reset_immersive_mode_ui")
 
         self.chat.exitVoiceMode()
@@ -835,10 +833,10 @@ class MainWindow(QtWidgets.QMainWindow):
         self.immersive_sidebar_button.hide()
         self.immersive_mic_button.hide()
         self.immersive_cancel_button.hide()
-        # NEW: hide Sing button while a game is running
+        # hide Sing button while a game is running
         self.immersive_sing_button.hide()
 
-        # NEW: Hide user-mode bottom controls (tap-to-wake & input bar)
+        # Hide user-mode bottom controls (tap-to-wake & input bar)
         if hasattr(self, "user_input_container"):
             self.user_input_container.hide()
         if hasattr(self, "user_wake_button"):
@@ -913,7 +911,6 @@ class MainWindow(QtWidgets.QMainWindow):
         pix = QtGui.QPixmap.fromImage(img)
         self.camera_preview.setPixmap(pix)
 
-    # TODO make this work with controller
     @QtCore.pyqtSlot()
     def stop_application_UI(self):
         """
@@ -942,10 +939,10 @@ class MainWindow(QtWidgets.QMainWindow):
             else:
                 self.immersive_sidebar_button.hide()
 
-            # NEW: restore Sing button in User mode
+            # restore Sing button in User mode
             self.immersive_sing_button.show()
 
-            # NEW: restore tap-to-wake vs input bar based on sleep state
+            # restore tap-to-wake vs input bar based on sleep state
             if hasattr(self, "user_input_container") and hasattr(self, "user_wake_button"):
                 if getattr(self, "_is_sleeping", False):
                     self.user_input_container.hide()
@@ -1398,12 +1395,15 @@ class MainWindow(QtWidgets.QMainWindow):
         self._apply_ui_scale()
         self._layout_overlays()
 
+    def closeEvent(self, event):
+        """Notify the controller so its workers stop before the window closes."""
+        self.closing.emit()
+        super().closeEvent(event)
+
 
 
     def _layout_overlays(self):
-        """
-        TODO: Give this a good descriptor, potentially rename function
-        """
+        """Position overlays and controls to match the current window state."""
         self.logger.debug("_layout_overlays")
 
         # If a game is running, only position the game close button
@@ -1579,9 +1579,7 @@ class MainWindow(QtWidgets.QMainWindow):
         self.history_panel.set_bottom_padding(padding)
 
     def toggleSidebar(self, force_close: bool = False):
-        """
-        TODO: Give this a good descriptor
-        """
+        """Open or close the sidebar, optionally forcing it closed."""
         self.logger.debug(f"toggleSidebar: force_close - {force_close}")
 
         if self._game_mode_active:
@@ -1667,9 +1665,7 @@ class MainWindow(QtWidgets.QMainWindow):
         self.showNormal() if self.isFullScreen() else self.showFullScreen()
 
     def changeEvent(self, e):
-        """
-        TODO: give this a good description
-        """
+        """Refresh window state controls after a window state change."""
 
         super().changeEvent(e)
         if e.type() == QtCore.QEvent.Type.WindowStateChange:

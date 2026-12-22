@@ -200,7 +200,7 @@ class BubblePopGame(QThread):
         self._is_running = True
         self.resources_loaded = False
         self.pop_sound = None  # pygame sound object if audio is available
-        # NEW: BGM flag
+        # BGM flag
         self._bgm_playing = False
 
 

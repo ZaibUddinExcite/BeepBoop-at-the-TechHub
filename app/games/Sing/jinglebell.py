@@ -65,8 +65,8 @@ class JingleBellSinger(QThread):
             self.speaker.play_file(str(tmp_path))
             #time.sleep(0.5)
             
-            while not self.stop:
-                pass
+            while not self.stop and self.speaker.busy():
+                self.msleep(100)
 
         finally:
             try:

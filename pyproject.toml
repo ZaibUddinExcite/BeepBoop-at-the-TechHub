@@ -1,7 +1,7 @@
 [project]
 name = "BeepBoop"
 version = "0.1.0"
-description = "An LLM-based Support Chatbot for iSolutions."
+description = "A low-cost LLM-driven social robot for university helpdesk support."
 readme = "README.md"
 dynamic = ["dependencies"]
 

@@ -6,7 +6,6 @@ anyio==4.12.1
 attrs==25.4.0
 backoff==2.2.1
 bcrypt==5.0.0
--e git+ssh://git@git.soton.ac.uk/rmb1n21/GDP_robot_brain.git@5a08890442203facba12170f6b7df18f9502c266#egg=BeepBoop
 build==1.4.0
 certifi==2026.1.4
 cffi==2.0.0

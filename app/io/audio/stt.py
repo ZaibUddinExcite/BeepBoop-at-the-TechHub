@@ -1,18 +1,14 @@
+import os
+
 from PyQt6.QtCore import pyqtSignal, QObject
 import speech_recognition as sr
 import logging
 
 
 
-"""
-TODO: Go through and increase legibility and sense 
-of some of these functions lol
-
-"""
-
 # --- GLOBAL HARDWARE CONFIGURATION ---
-MIC_DEVICE_INDEX = 14
-# EVAN USE AT HOME: mic index = 14
+_mic_device_index = os.getenv("BEEPBOOP_STT_MIC_DEVICE_INDEX", "").strip()
+MIC_DEVICE_INDEX = int(_mic_device_index) if _mic_device_index else None
 SAMPLE_RATE = 16000
 # -------------------------------------
 

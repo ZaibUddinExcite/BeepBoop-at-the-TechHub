@@ -158,7 +158,10 @@ class Device(object):
         :param reg: the register number (0-69, 250-255)
         :param value: byte value
         """
-        # TODO: check reg: 0-69, 250-255
+        if not (0 <= reg <= 69 or 250 <= reg <= 255):
+            raise DeviceException(
+                "register_number must be in the ranges 0-69 or 250-255, got %s" % reg
+            )
         self.__check_range('register_value', value)
         logger.debug("Write '%s' to register '%s'" %  (value, reg))
         self.__bus.write_byte_data(self.__address, reg, value)

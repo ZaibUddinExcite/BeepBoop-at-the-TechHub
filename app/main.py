@@ -21,9 +21,6 @@ if not HOME_TESTING:
     from app.io.image.camera import PresenceDetector 
     from app.io.audio.sound_direction import SoundDirectionThread
 
-# TASKLIST
-# Extract just text from ai response
-
 def main():
     """
     Initializes the Qt application, sets the visual style and color palette,
@@ -56,11 +53,8 @@ def main():
     win = MainWindow()
     audio = AudioController()
 
-    # NEW: feed mic loudness into the user-mode visualizer
     audio.micLevelChanged.connect(win.update_mic_visualizer_level)
 
-
-    # TODO: update this to work with home testing
     llm = BeepBoopLLM()
     logging_handler = LoggingHandler()
 

@@ -23,9 +23,6 @@ import logging
 import os
 import time # For performance metric (latency) calculations
 
-# TODO: deliberate on whether to use old conversation_history
-#       system, or whether to go full on in rabia's system
-
 if not HOME_TESTING:
     from app.io.motion.motor import MotorController
     from app.io.motion.servo import ServoController
@@ -117,6 +114,7 @@ class Controller():
 
         self.window.onMicStart = self.onMicStart
         self.window.onMicConfirm = self.onMicConfirm
+        self.window.closing.connect(self.shutdown)
 
         # --- Signal Connections ---
         # Connections for core UI, sidebar, and developer/investigator controls.
@@ -211,7 +209,6 @@ class Controller():
         self.window.set_robot_expression(Expression.TALKING)
 
         # Start (or restart) the JingleBellSinger thread
-        #  TODO MAKE SURE JINGLING STOPS WHEN ANYTHING ELSE HAPPENS!
         if self._jingle_thread is not None:
             try:
                 self._jingle_thread.finished.disconnect(self._on_jingle_finished)
@@ -542,7 +539,7 @@ class Controller():
         self.audio.stop_wake_word_listening()
         self.window.sleep_to_idle()
 
-        # NEW: log greeting to chat history + UI
+        # log greeting to chat history + UI
         self.conversation_history.append({"sender": "robot", "text": INTRO_TEXT})
         self.window.append_chat_message("bot", INTRO_TEXT)
 
@@ -780,7 +777,6 @@ class Controller():
                 on_done=on_speaking_done,
             )
 
-    # TODO: fix all this shite
     def speak(self, text: str, expr: Expression, on_done=None):
         """
         Begins the text-to-speech chain.
@@ -791,15 +787,19 @@ class Controller():
         self.post_speak_next = on_done
 
         # Connect signals (ensure no duplicates)
-        try: self.audio.ttsReady.disconnect() 
-        except TypeError: pass
+        try:
+            self.audio.ttsReady.disconnect()
+        except TypeError:
+            pass
         
         self.audio.ttsReady.connect(
             lambda: self.handle_synthesis_finished(expr, text)
         )
 
-        try: self.audio.ttsFinished.disconnect()
-        except TypeError: pass
+        try:
+            self.audio.ttsFinished.disconnect()
+        except TypeError:
+            pass
         self.audio.ttsFinished.connect(self.post_speak)
 
         # --- Gemini 3 flash compatibility fix: Clean text for audio ---
@@ -809,7 +809,7 @@ class Controller():
         self.logger.debug(f"Sending cleaned text to TTS: {audio_text}") 
         # ---------------------------------------
 
-        self.audio.speak_text(text)
+        self.audio.speak_text(audio_text)
 
     def handle_synthesis_finished(self, expr: Expression, text: str):
         """
@@ -924,28 +924,20 @@ class Controller():
         self.window.reset_idle_timer() 
         self.start_stt_mode()
 
-    # TODO: Work this into mainwindow's closevent.
-    # Currently unused.
-    def closeEvent(self, event):
-        """
-        Close the model cleanly.
-        """
-        self.logger.debug("Event closeEvent")
-
+    def shutdown(self):
+        """Stop active media and hardware workers before the application exits."""
+        self._stop_singing_jingle_bells(user_requested=True)
         self.audio.stop_all()
 
-        if self.sound_direction_thread is not None:
-            try:
-                self.sound_direction_thread.stop()
-                self.sound_direction_thread.wait(1000)
-            except Exception as e:
-                print(f"[SoundDirection] Error stopping thread: {e}")
-
+        if self.active_application_thread and self.active_application_thread.isRunning():
+            self.active_application_thread.stop()
+            self.active_application_thread.wait(2000)
+        self.active_application_thread = None
 
         if not HOME_TESTING:
+            for worker in (self.presence, self.motion_thread, self.sound_direction_thread):
+                if worker is not None and hasattr(worker, "stop"):
+                    worker.stop()
+                if worker is not None and hasattr(worker, "wait"):
+                    worker.wait(1000)
             self.motor.stop()
-            self.presence.stop()
-            self.motion_thread.stop()
-            self.stop_arm_wave()
-
-        self.stop_application()

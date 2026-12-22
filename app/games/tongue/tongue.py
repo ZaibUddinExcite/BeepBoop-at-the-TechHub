@@ -10,7 +10,7 @@ from libcamera import Transform
 from PyQt6.QtCore import QThread, pyqtSignal
 from app.system.settings import RES_DIR
 
-# NEW: optional pygame for BGM
+# optional pygame for BGM
 try:
     import pygame
     HAS_PYGAME = True
@@ -35,7 +35,7 @@ class TongueGame(QThread):
         super().__init__(parent)
         self._is_running = True
         self.resources_loaded = False
-        # NEW: track BGM state
+        # track BGM state
         self._bgm_started = False
 
 
@@ -82,7 +82,7 @@ class TongueGame(QThread):
             self.gameFinished.emit()
             return
 
-        # NEW: start BGM when game starts
+        # start BGM when game starts
         self._init_bgm()
         while self._is_running:
             frame = self.picam2.capture_array()
@@ -108,7 +108,7 @@ class TongueGame(QThread):
         if self.picam2: self.picam2.stop(); self.picam2.close()
         if self.face_mesh: self.face_mesh.close()
 
-        # NEW: stop BGM when game exits
+        # stop BGM when game exits
         self._stop_bgm()
         self.gameFinished.emit()
 

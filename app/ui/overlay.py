@@ -127,7 +127,7 @@ class SidebarOverlay(QtWidgets.QFrame):
     startRecording = QtCore.pyqtSignal()
     stopRecording = QtCore.pyqtSignal()
 
-    # NEW: request to open System window
+    # request to open System window
     openSystemRequested = QtCore.pyqtSignal()
 
 
@@ -192,7 +192,7 @@ class SidebarOverlay(QtWidgets.QFrame):
             QtGui.QCursor(QtCore.Qt.CursorShape.PointingHandCursor)
         )
         self.apps_button.clicked.connect(self.showApplicationWindow.emit)
-        # NEW: System button (Developer mode only)
+        # System button (Developer mode only)
         self.system_button = QtWidgets.QPushButton("System", self)
         self.system_button.setObjectName("SystemButton")
         self.startRecording.emit()
@@ -285,7 +285,7 @@ class SidebarOverlay(QtWidgets.QFrame):
         self.fullscreen_button.setVisible(not is_user_mode)
         self.restart_button.setVisible(not is_user_mode)
         self.recording_toggle_button.setVisible(not is_user_mode)
-        # NEW: System is also dev-only
+        # System is also dev-only
         if hasattr(self, "system_button"):
             self.system_button.setVisible(not is_user_mode)
 

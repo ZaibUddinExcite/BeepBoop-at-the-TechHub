@@ -17,18 +17,15 @@ venv/
 # Ignore all temp resources
 temp/
 
-# Ignore evaluations and tests 
+# Ignore generated evaluation outputs
 evaluation/
-tests/
 experimental_results/
 
 # Ignore temporary outputs
 output.mp3
 logs/
+/app/games/Sing/jingle_bells_beepboop.mp3
 
 gen-lang-client
 
-# Ignore the database (derick)
-#res/chroma_beepboop_db/
-
-README.md
+# The bundled ChromaDB collection is required for retrieval-backed answers.
