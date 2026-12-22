@@ -21,6 +21,7 @@
 ## Abstract
 
 Frontline university helpdesks often face recurrent surges of routine enquiries, leading to delays and reduced service quality.  
+
 **BeepBoop** explores a low-cost embodied helpdesk support approach for natural language question answering by combining retrieval grounding for domain relevance, lightweight dialogue memory for short multi-turn exchanges, explicit transparency cues to make delay and system state legible to users, and fallback behaviours for uncertainty and failure cases.
 
 The system was deployed as a social robot in the **iSolutions Tech Hub at the University of Southampton**, where it was designed to answer IT-related and general university questions through multimodal interaction. Across deployment and controlled user trials, participants described the interaction as approachable and useful, with transparent feedback cues helping to manage expectations despite non-trivial end-to-end response latency.
@@ -33,7 +34,7 @@ University helpdesks regularly handle a large number of repetitive first-line en
 
 BeepBoop was developed as a **low-cost, LLM-driven social robot** for university helpdesk environments. Rather than acting only as a chatbot in a kiosk or browser window, it combines **speech, on-screen feedback, gestures, and visual state signalling** to create a more approachable and legible support experience.
 
-This repository accompanies the BeepBoop paper and project materials.
+This repository accompanies the official BeepBoop ICSR (International Conference on Social Robotics) 2026 paper and project materials.
 
 ---
 
@@ -183,7 +184,7 @@ The study highlights that **transparent robot back-channelling behaviours** help
 
 ## Setup
 
-The application requires Python and a Google AI API key. Copy `.env.example` to `.env` and add your key as `GOOGLE_API_KEY`.
+The application requires Python and an API key for its configured model provider. It currently uses Google Gemini; switching to another provider also requires updating the model and embedding configuration in `app/ai/llm.py`. Copy `.env.example` to `.env` and add `GOOGLE_API_KEY` for Google Gemini.
 
 Create an environment, install the project dependencies, and start the application:
 
